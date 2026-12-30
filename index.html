@@ -41,7 +41,7 @@
     <p id="hinweis-text">Beim Abspielen wird der Film von ZDF, ARD oder YouTube geladen. Dabei werden Daten dorthin übertragen. <a href="datenschutz.html#videos">Mehr dazu</a></p>
     <div class="wahl" hidden>
       <button type="button" class="knopf" data-wahl="ja">Vorschaubilder laden</button>
-      <button type="button" class="knopf" data-wahl="nein">Nein danke</button>
+      <button type="button" class="knopf" data-wahl="nein">Wieder ausschalten</button>
     </div>
   </div>
   <ul class="kacheln">
@@ -207,11 +207,21 @@
   </div>
 </footer>
 
+<section class="fenster" aria-labelledby="fenster-titel" hidden>
+  <h2 id="fenster-titel">Vorschaubilder anzeigen?</h2>
+  <p>Dafür werden die Player von ZDF, ARD und YouTube geladen. Dabei werden Daten wie deine IP-Adresse dorthin übertragen, und es können Cookies gesetzt werden. Du kannst das jederzeit über den Filmen ändern. <a href="datenschutz.html#videos">Mehr dazu</a></p>
+  <div class="wahl">
+    <button type="button" class="knopf" data-fenster="ja">Ja, anzeigen</button>
+    <button type="button" class="knopf" data-fenster="nein">Nein danke</button>
+  </div>
+</section>
+
 <script>
   (function () {
     var links = document.querySelectorAll('[data-player]');
     var text = document.getElementById('hinweis-text');
-    var wahl = document.querySelector('.wahl');
+    var wahl = document.querySelector('.hinweis .wahl');
+    var fenster = document.querySelector('.fenster');
     var ja = wahl.querySelector('[data-wahl="ja"]');
     var nein = wahl.querySelector('[data-wahl="nein"]');
     var mehr = ' <a href="datenschutz.html#videos">Mehr dazu</a>';
@@ -254,18 +264,22 @@
       if (stand === 'ja') {
         links.forEach(function (a) { laden(a, false); });
         text.innerHTML = 'Vorschaubilder und Filme kommen von ZDF, ARD und YouTube.' + mehr;
-        ja.hidden = true; nein.hidden = false; nein.textContent = 'Wieder ausschalten';
+        ja.hidden = true; nein.hidden = false;
       } else {
-        text.innerHTML = (stand === 'nein'
-          ? 'Beim Abspielen wird der Film von ZDF, ARD oder YouTube geladen. Dabei werden Daten dorthin übertragen.'
-          : 'Vorschaubilder anzeigen? Dafür werden die Player von ZDF, ARD und YouTube geladen. Dabei werden Daten wie deine IP-Adresse dorthin übertragen, und es können Cookies gesetzt werden. Ohne Vorschaubilder passiert das erst beim Abspielen.') + mehr;
-        ja.hidden = false; nein.hidden = stand === 'nein'; nein.textContent = 'Nein danke';
+        text.innerHTML = 'Beim Abspielen wird der Film von ZDF, ARD oder YouTube geladen. Dabei werden Daten dorthin übertragen.' + mehr;
+        ja.hidden = false; nein.hidden = true;
       }
       wahl.hidden = false;
+      // Das Fenster erscheint nur, solange noch nichts ausgewählt wurde
+      fenster.hidden = stand === 'ja' || stand === 'nein';
     }
 
     ja.addEventListener('click', function () { merken('ja'); zeigen('ja'); nein.focus(); });
     nein.addEventListener('click', function () { merken('nein'); zeigen('nein'); ja.focus(); });
+
+    fenster.querySelectorAll('[data-fenster]').forEach(function (k) {
+      k.addEventListener('click', function () { merken(k.dataset.fenster); zeigen(k.dataset.fenster); });
+    });
 
     // Kachel anklicken: nur diesen Film laden und starten. Ohne JavaScript öffnet sich der normale Link.
     links.forEach(function (a) {
