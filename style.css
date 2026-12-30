@@ -61,8 +61,8 @@ h2 { font-weight: 700; font-size: clamp(26px, 3vw, 40px); line-height: 1.15; mar
 .gross { font-size: clamp(22px, 2.3vw, 32px); line-height: 1.35; }
 .ueber .text { max-width: 40em; }
 .ueber .gross { margin-bottom: 28px; }
-.ueber { display: flex; flex-wrap: wrap; gap: 40px 80px; justify-content: space-between; }
-.ueber img { width: min(100%, 380px); height: auto; align-self: flex-start; }
+.ueber { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px clamp(32px, 6vw, 100px); justify-content: space-between; }
+.ueber img { width: 100%; max-width: 460px; height: auto; align-self: start; justify-self: end; }
 .text + .knopf, .text .knopf { margin-top: 28px; }
 .seite .knopf:hover { background: var(--lime); }
 .kontakt { margin-top: 48px; border-bottom: 1px solid; }
@@ -71,7 +71,8 @@ h2 { font-weight: 700; font-size: clamp(26px, 3vw, 40px); line-height: 1.15; mar
 .kontakt a:hover { background: var(--lime); }
 
 @media (max-width: 760px) {
-  .kacheln { grid-template-columns: 1fr; }
+  .kacheln, .ueber { grid-template-columns: 1fr; }
+  .ueber img { order: -1; justify-self: start; }
   .kontakt div { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
