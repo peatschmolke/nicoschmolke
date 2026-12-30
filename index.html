@@ -37,7 +37,13 @@
 
 <section class="filme">
   <h2>Filme und Reportagen</h2>
-  <p class="hinweis">Beim Abspielen wird der Film von ZDF, ARD oder YouTube geladen. Dabei werden Daten dorthin übertragen. <a href="datenschutz.html">Mehr dazu</a></p>
+  <div class="hinweis">
+    <p id="hinweis-text">Beim Abspielen wird der Film von ZDF, ARD oder YouTube geladen. Dabei werden Daten dorthin übertragen. <a href="datenschutz.html#videos">Mehr dazu</a></p>
+    <div class="wahl" hidden>
+      <button type="button" class="knopf" data-wahl="ja">Vorschaubilder laden</button>
+      <button type="button" class="knopf" data-wahl="nein">Nein danke</button>
+    </div>
+  </div>
   <ul class="kacheln">
     <li class="kachel">
       <div class="bild">
@@ -202,27 +208,77 @@
 </footer>
 
 <script>
-  // Kachel anklicken: Player laden. Ohne JavaScript öffnet sich der normale Link.
-  document.querySelectorAll('[data-player]').forEach(function (a) {
-    a.addEventListener('click', function (ev) {
-      if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
-      ev.preventDefault();
-      // Läuft schon ein Film, wird er beendet
-      document.querySelectorAll('.bild iframe').forEach(function (f) {
-        f.parentNode.classList.remove('laeuft'); f.previousElementSibling.hidden = false; f.remove();
-      });
+  (function () {
+    var links = document.querySelectorAll('[data-player]');
+    var text = document.getElementById('hinweis-text');
+    var wahl = document.querySelector('.wahl');
+    var ja = wahl.querySelector('[data-wahl="ja"]');
+    var nein = wahl.querySelector('[data-wahl="nein"]');
+    var mehr = ' <a href="datenschutz.html#videos">Mehr dazu</a>';
+    var stand = null;
+
+    function merken(wert) { try { localStorage.setItem('vorschaubilder', wert); } catch (e) {} }
+    function gemerkt() { try { return localStorage.getItem('vorschaubilder'); } catch (e) { return null; } }
+
+    function laden(a, starten) {
+      var url = new URL(a.dataset.player);
+      if (!starten) {
+        url.searchParams.delete('autoplay');
+        if (url.searchParams.has('autoPlay')) url.searchParams.set('autoPlay', 'false');
+      }
       var f = document.createElement('iframe');
-      f.src = a.dataset.player;
+      if (!starten) f.loading = 'lazy';
       f.title = a.dataset.titel;
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.allowFullscreen = true;
       f.referrerPolicy = 'strict-origin-when-cross-origin';
+      f.src = url.href;
       a.hidden = true;
-      a.parentNode.classList.add('laeuft');
       a.after(f);
-      f.focus();
+      // Der Titel der Kachel ist jetzt verdeckt, deshalb steht er unter dem Player
+      var h = document.createElement('h3');
+      h.className = 'titel';
+      h.textContent = a.dataset.titel;
+      a.parentNode.after(h);
+      return f;
+    }
+
+    function entladen() {
+      document.querySelectorAll('.bild iframe, .kachel .titel').forEach(function (el) { el.remove(); });
+      links.forEach(function (a) { a.hidden = false; });
+    }
+
+    function zeigen(neu) {
+      stand = neu;
+      entladen();
+      if (stand === 'ja') {
+        links.forEach(function (a) { laden(a, false); });
+        text.innerHTML = 'Vorschaubilder und Filme kommen von ZDF, ARD und YouTube.' + mehr;
+        ja.hidden = true; nein.hidden = false; nein.textContent = 'Wieder ausschalten';
+      } else {
+        text.innerHTML = (stand === 'nein'
+          ? 'Beim Abspielen wird der Film von ZDF, ARD oder YouTube geladen. Dabei werden Daten dorthin übertragen.'
+          : 'Vorschaubilder anzeigen? Dafür werden die Player von ZDF, ARD und YouTube geladen. Dabei werden Daten wie deine IP-Adresse dorthin übertragen, und es können Cookies gesetzt werden. Ohne Vorschaubilder passiert das erst beim Abspielen.') + mehr;
+        ja.hidden = false; nein.hidden = stand === 'nein'; nein.textContent = 'Nein danke';
+      }
+      wahl.hidden = false;
+    }
+
+    ja.addEventListener('click', function () { merken('ja'); zeigen('ja'); nein.focus(); });
+    nein.addEventListener('click', function () { merken('nein'); zeigen('nein'); ja.focus(); });
+
+    // Kachel anklicken: nur diesen Film laden und starten. Ohne JavaScript öffnet sich der normale Link.
+    links.forEach(function (a) {
+      a.addEventListener('click', function (ev) {
+        if (ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+        ev.preventDefault();
+        entladen();
+        laden(a, true).focus();
+      });
     });
-  });
+
+    zeigen(gemerkt());
+  })();
 </script>
 
 </body>

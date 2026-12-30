@@ -30,7 +30,12 @@ footer div { display: flex; gap: 18px; }
 /* Filmliste */
 .filme { padding: clamp(40px, 6vw, 88px) var(--rand) 0; }
 h2 { font-weight: 700; font-size: clamp(26px, 3vw, 40px); line-height: 1.15; margin-bottom: 20px; }
-.hinweis { font-size: 15px; color: var(--grau); margin-bottom: 28px; }
+.hinweis { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; font-size: 15px; color: var(--grau); margin-bottom: 28px; }
+.hinweis p { flex: 1 1 320px; max-width: 48em; }
+.wahl { display: flex; flex-wrap: wrap; gap: 10px; }
+.wahl .knopf { padding: 10px 16px; font-size: 16px; }
+.wahl .knopf:hover { background: var(--lime); color: var(--schwarz); }
+.wahl[hidden], .wahl .knopf[hidden] { display: none; }
 .kacheln { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(32px, 4vw, 56px) clamp(16px, 2.5vw, 32px); }
 .bild { position: relative; aspect-ratio: 16 / 9; background: var(--schwarz); }
 .bild > a { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: clamp(16px, 2vw, 28px); background: var(--schwarz); color: #fff; transition: background .15s, color .15s; }
@@ -40,6 +45,7 @@ h2 { font-weight: 700; font-size: clamp(26px, 3vw, 40px); line-height: 1.15; mar
 .start { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; background: var(--lime); color: var(--schwarz); font-weight: 500; padding: 10px 16px; transition: background .15s, color .15s; }
 .bild > a:hover .start, .bild > a:focus-visible .start { background: var(--schwarz); color: #fff; }
 .bild iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.kachel .titel { font-weight: 700; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.2; margin-top: 14px; }
 .kachel > p { margin-top: 6px; }
 .kachel .angaben { display: flex; justify-content: space-between; gap: 16px; font-weight: 500; margin-top: 12px; }
 
