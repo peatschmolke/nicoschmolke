@@ -28,7 +28,7 @@ footer div { display: flex; gap: 18px; }
 .knopf:hover { background: #fff; color: var(--schwarz); }
 
 /* Filmliste */
-.filme { padding: clamp(40px, 6vw, 88px) var(--rand); }
+.filme { padding: clamp(40px, 6vw, 88px) var(--rand) 0; }
 h2 { font-weight: 700; font-size: clamp(26px, 3vw, 40px); line-height: 1.15; margin-bottom: 20px; }
 .hinweis { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 32px; font-size: 15px; color: var(--grau); margin-bottom: 28px; }
 .hinweis p { flex: 1 1 320px; max-width: 48em; }
@@ -56,6 +56,15 @@ h2 { font-weight: 700; font-size: clamp(26px, 3vw, 40px); line-height: 1.15; mar
 .kachel .titel { font-weight: 700; font-size: clamp(20px, 1.8vw, 26px); line-height: 1.2; margin-top: 14px; }
 .kachel > p { margin-top: 6px; }
 .kachel .angaben { display: flex; justify-content: space-between; gap: 16px; font-weight: 500; margin-top: 12px; }
+
+/* Weitere Filme */
+.formate { padding: clamp(40px, 6vw, 88px) var(--rand); }
+.formate ul { columns: 2 320px; column-gap: 32px; }
+.formate li { break-inside: avoid; border-top: 1px solid; }
+.formate a { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; font-weight: 500; font-size: 20px; line-height: 1.3; }
+.formate a span { text-align: right; flex-shrink: 0; font-weight: 400; font-size: 16px; color: var(--grau); }
+.formate a:hover { background: var(--lime); }
+.formate a:hover span { color: var(--schwarz); }
 
 /* Unterseiten */
 .seite { padding: clamp(40px, 7vw, 110px) var(--rand); }
